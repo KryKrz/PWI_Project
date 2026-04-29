@@ -13,7 +13,7 @@ export function Menu() {
     },
     {
       title: 'Postacie i Frakcje',
-      description: 'Bohaterowie, Sithowie, Jedi, łowcy nagród i polityczne sojusze',
+      description: 'Bohaterowie, Sithowie, Jedi, łowcy nagród i układy polityczne',
       dishes: [
         'Luke Skywalker, Leia Organa, Han Solo',
         'Darth Vader, Palpatine, Kylo Ren',
@@ -44,7 +44,7 @@ export function Menu() {
           </h2>
           <div className="sw-divider"></div>
           <p className="sw-subtitle-light">
-            Najważniejsze obszary archiwum Holopedii. Każda kategoria zawiera profile, osi czasu i powiązane źródła.
+            Najważniejsze obszary archiwum Holopedii. Każda kategoria zawiera profile, osie czasu i powiązane źródła.
           </p>
         </div>
 
@@ -77,7 +77,7 @@ export function Menu() {
         </div>
 
         <div className="mt-16 text-center">
-          <p className="text-white/60 mb-6">Aktualizowane przez redaktorów społeczności i moderatorów archiwum</p>
+          <p className="text-white/60 mb-6">Aktualizowane przez redakcję i opiekunów kanonu</p>
           <button className="sw-primary-btn">
             Otwórz indeks A-Z
           </button>

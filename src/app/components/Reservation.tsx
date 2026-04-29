@@ -33,11 +33,11 @@ export function Reservation() {
       <div className="sw-container">
         <div className="sw-header">
           <h2 className="sw-title-light">
-            Wyszukiwarka HoloNet
+            Indeks HoloNet
           </h2>
           <div className="sw-divider"></div>
           <p className="sw-subtitle-light">
-            Przefiltruj hasła według kategorii, ery i frakcji. Zostaw kontakt, aby otrzymywać aktualizacje archiwum.
+            Filtruj wpisy według kategorii, ery i frakcji. Zostaw kontakt, jeśli chcesz otrzymywać nowe sygnały z archiwum.
           </p>
         </div>
 
@@ -48,7 +48,7 @@ export function Reservation() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="query" className="block mb-2 text-white">
-                    Fraza wyszukiwania *
+                    Hasło *
                   </label>
                   <input
                     type="text"
@@ -63,7 +63,7 @@ export function Reservation() {
                 </div>
                 <div>
                   <label htmlFor="email" className="block mb-2 text-white">
-                    Email do powiadomień
+                    Adres do alertów
                   </label>
                   <input
                     type="email"
@@ -138,7 +138,7 @@ export function Reservation() {
 
               <div>
                 <label htmlFor="message" className="block mb-2 text-white">
-                  Komentarz redakcyjny
+                  Notatka archiwisty
                 </label>
                 <textarea
                   id="message"
@@ -155,7 +155,7 @@ export function Reservation() {
                 type="submit"
                 className="sw-primary-btn-wide group"
               >
-                Uruchom wyszukiwanie
+                Wyświetl indeks
               </button>
 
               <p className="text-white/75 text-sm text-center">
@@ -167,7 +167,7 @@ export function Reservation() {
           {/* Contact Information */}
           <div className="space-y-8">
             <div className="sw-panel">
-              <h3 className="sw-heading-3">Kontakt</h3>
+              <h3 className="sw-heading-3">Kanał redakcyjny</h3>
               <div className="space-y-6">
                 {contactInfo.map((info, index) => (
                   <div key={index} className="flex items-start gap-4">
@@ -184,7 +184,7 @@ export function Reservation() {
 
             <div className="sw-panel">
               <h3 className="text-xl mb-4 text-white font-serif flex items-center gap-2">
-                Popularne ścieżki
+                Popularne tropy
               </h3>
               <div className="space-y-3">
                 <div className="flex justify-between text-white/80 pb-3 border-b border-white/10">
@@ -207,7 +207,7 @@ export function Reservation() {
             </div>
 
             <div className="bg-gradient-to-br from-cyan-500 to-blue-600 p-8 rounded-2xl text-slate-950">
-              <h4 className="text-xl mb-3 font-serif">Wytyczne redakcyjne</h4>
+              <h4 className="text-xl mb-3 font-serif">Wytyczne kanoniczne</h4>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-start gap-2">
                   <span className="text-cyan-100 mt-1">•</span>

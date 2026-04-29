@@ -8,14 +8,14 @@ export function Footer() {
   ];
 
   const footerLinks = {
-    restaurant: [
+    archive: [
       { label: 'Uniwersum', href: '#about' },
       { label: 'Ery', href: '#menu' },
       { label: 'Archiwum', href: '#gallery' },
       { label: 'HoloNet', href: '#reservation' }
     ],
     info: [
-      { label: 'Canon vs Legends', href: '#' },
+      { label: 'Kanon i Legends', href: '#' },
       { label: 'Linia czasu', href: '#' },
       { label: 'Mapa galaktyki', href: '#' },
       { label: 'Archiwa frakcji', href: '#' }
@@ -32,7 +32,7 @@ export function Footer() {
     <footer className="sw-footer">
       <div className="sw-container">
         <div className="sw-footer-grid">
-          {/* Restaurant Info */}
+          {/* Archive Info */}
           <div>
             <h3 className="sw-footer-title">Holopedia</h3>
             <p className="text-white/85 mb-6 leading-relaxed">
@@ -52,11 +52,11 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Restaurant Links */}
+          {/* Archive Links */}
           <div>
             <h4 className="sw-footer-heading">Holopedia</h4>
             <ul className="space-y-3">
-              {footerLinks.restaurant.map((link, index) => (
+              {footerLinks.archive.map((link, index) => (
                 <li key={index}>
                   <a
                     href={link.href}

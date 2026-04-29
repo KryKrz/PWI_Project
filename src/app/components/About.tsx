@@ -44,7 +44,7 @@ export function About() {
             </p>
 
             <p className="sw-subtitle-dark mb-8">
-              Holopedia porządkuje wiedzę o wydarzeniach, postaciach i technologiach, umożliwiając szybkie odkrywanie powiązań między epokami i frakcjami. To encyklopedyczny punkt startowy dla nowych fanów i zaawansowanych lore-masterów.
+              Holopedia porządkuje wiedzę o wydarzeniach, postaciach i technologiach, umożliwiając szybkie odkrywanie powiązań między epokami i frakcjami. To encyklopedyczny punkt startowy dla nowych fanów i badaczy kanonu.
             </p>
 
             <div className="grid grid-cols-3 gap-6 mb-8">
