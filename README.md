@@ -19,6 +19,11 @@ W trybie `dev` uruchamiany jest podgląd produkcyjny na `http://localhost:5173/`
 - `src/styles/` - zmienne CSS, responsywność i styl globalny
 - `public/` - zoptymalizowane obrazy statyczne
 
+## Dodatkowa dokumentacja
+
+- [Analiza UX](UX_ANALYSIS.md)
+- [Dokumentacja projektu](PROJECT_DOCUMENTATION.md)
+
 ## Główne komponenty
 
 - `Navigation` - menu one-page z hamburgerem mobilnym
@@ -37,14 +42,6 @@ Struktura jest gotowa do późniejszego podłączenia API w kilku miejscach:
 - dane sekcji mogą być pobierane dynamicznie zamiast być zapisane na sztywno,
 - galeria i menu mogą zostać zasilone z CMS lub API,
 - podział na sekcje i komponenty pozwala dodać routing lub dodatkowe widoki bez przebudowy całości.
-
-## Krótka analiza UX
-
-Problem użytkownika jest prosty: szybko znaleźć uporządkowaną wiedzę o uniwersum Star Wars bez klikania między wieloma stronami. Grupa docelowa to osoby szukające szybkiego przeglądu lore, nowych użytkowników i fanów chcących odświeżyć informacje.
-
-Układ one-page wspiera skanowanie treści i skraca drogę do informacji. Najważniejsze sekcje są ułożone logicznie: hero wprowadza temat, następnie użytkownik dostaje kontekst w `About`, potem próbki treści w `Menu` i `Gallery`, a na końcu `Reservation` jako punkt kontaktowy lub przyszły formularz.
-
-Kolorystyka opiera się na ciemnym tle, cyan/gold akcentach i wysokim kontraście, co pasuje do kosmicznego klimatu, a jednocześnie zachowuje czytelność. Układ sekcji wykorzystuje grid i flex, więc skaluje się od telefonu do desktopu bez poziomego przewijania.
 
 ## Materiały do oddania
 
