@@ -18,16 +18,16 @@ export default function App() {
       </header>
       <main>
         <Hero />
-        <LazySection>
+        <LazySection fallback={<div aria-hidden="true" className="sw-section-mid min-h-[80vh]" />}>
           <Menu />
         </LazySection>
-        <LazySection>
+        <LazySection fallback={<div aria-hidden="true" className="sw-section-light min-h-[90vh]" />}>
           <About />
         </LazySection>
-        <LazySection>
+        <LazySection fallback={<div aria-hidden="true" className="sw-section-dark min-h-[82vh]" />}>
           <Gallery />
         </LazySection>
-        <LazySection>
+        <LazySection fallback={<div aria-hidden="true" className="sw-section-dark min-h-[68vh]" />}>
           <Reservation />
         </LazySection>
       </main>

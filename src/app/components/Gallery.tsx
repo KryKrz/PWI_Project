@@ -1,36 +1,38 @@
+import { useEffect, useState } from 'react';
+
+type GalleryItem = {
+  id: number;
+  title: string;
+  category: string;
+  image: string;
+};
+
 export function Gallery() {
-  const dishes = [
-    {
-      title: 'Luke Skywalker',
-      category: 'Jedi',
-      image: '/luke.jpg'
-    },
-    {
-      title: 'Darth Vader',
-      category: 'Sith',
-      image: '/vader.jpg'
-    },
-    {
-      title: 'Ahsoka Tano',
-      category: 'Była Jedi',
-      image: '/ahsoka.jpg'
-    },
-    {
-      title: 'Coruscant',
-      category: 'Planeta-miasto',
-      image: '/coruscant.jpg'
-    },
-    {
-      title: 'Mandalore',
-      category: 'Planeta',
-      image: '/mandalore.jpg'
-    },
-    {
-      title: 'Gwiazda Śmierci',
-      category: 'Superbroń',
-      image: '/deathstar.jpg'
-    }
-  ];
+  const [items, setItems] = useState<GalleryItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const apiBaseUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:3001';
+
+    fetch(`${apiBaseUrl}/api/gallery`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Nie udalo sie pobrac galerii.');
+        }
+
+        return response.json();
+      })
+      .then((data: GalleryItem[]) => {
+        setItems(data);
+      })
+      .catch((fetchError: Error) => {
+        setError(fetchError.message);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
 
   return (
     <section id="gallery" className="sw-section-dark">
@@ -46,9 +48,21 @@ export function Gallery() {
         </div>
 
         <div className="sw-gallery-grid">
-          {dishes.map((dish, index) => (
+          {loading && Array.from({ length: 6 }).map((_, index) => (
+            <article key={index} className="sw-card-image animate-pulse">
+              <div className="aspect-square bg-white/10"></div>
+            </article>
+          ))}
+
+          {error && !loading && (
+            <article className="sw-card-image">
+              <div className="p-6 text-red-300">Backend offline: {error}</div>
+            </article>
+          )}
+
+          {!loading && !error && items.map((dish) => (
             <article
-              key={index}
+              key={dish.id}
               className="sw-card-image group"
             >
               <div className="aspect-square overflow-hidden bg-neutral-900">
@@ -59,6 +73,8 @@ export function Gallery() {
                   height={900}
                   loading="lazy"
                   decoding="async"
+                  fetchPriority="low"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
               </div>

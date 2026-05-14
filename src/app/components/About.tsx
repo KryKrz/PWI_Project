@@ -1,9 +1,46 @@
+import { useEffect, useState } from 'react';
+
+type Achievement = {
+  number: string;
+  label: string;
+};
+
+type AboutContent = {
+  title: string;
+  highlightedTitle: string;
+  heading: string;
+  paragraphOne: string;
+  paragraphTwo: string;
+  quote: string;
+  achievements: Achievement[];
+};
+
 export function About() {
-  const achievements = [
-    { number: '12k+', label: 'Zweryfikowanych artykułów' },
-    { number: '190+', label: 'Opisanych planet' },
-    { number: '800+', label: 'Pojazdów i okrętów' }
-  ];
+  const [content, setContent] = useState<AboutContent | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const apiBaseUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:3001';
+
+    fetch(`${apiBaseUrl}/api/about`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Nie udalo sie pobrac sekcji about.');
+        }
+
+        return response.json();
+      })
+      .then((data: AboutContent) => {
+        setContent(data);
+      })
+      .catch((fetchError: Error) => {
+        setError(fetchError.message);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
 
   return (
     <section id="about" className="sw-section-light">
@@ -31,25 +68,33 @@ export function About() {
 
           <div className="order-1 lg:order-2">
             <h2 className="sw-title-dark">
-              Poznaj <span className="text-cyan-700">Uniwersum</span>
+              {content?.title ?? 'Poznaj'} <span className="text-cyan-700">{content?.highlightedTitle ?? 'Uniwersum'}</span>
             </h2>
             <div className="sw-divider-left"></div>
 
             <h3 className="text-2xl md:text-3xl mb-6 font-serif text-slate-800">
-              Galaktyka Gwiezdnych Wojen
+              {content?.heading ?? 'Galaktyka Gwiezdnych Wojen'}
             </h3>
 
             <p className="sw-subtitle-dark mb-6">
-              Star Wars to rozległe uniwersum science fiction obejmujące filmy, seriale, powieści, komiksy i gry. Jego osią stanowi konflikt pomiędzy Jasną i Ciemną Stroną Mocy oraz polityczna walka o losy galaktyki.
+              {content?.paragraphOne ?? 'Ladowanie tresci z backendu...'}
             </p>
 
             <p className="sw-subtitle-dark mb-8">
-              Holopedia porządkuje wiedzę o wydarzeniach, postaciach i technologiach, umożliwiając szybkie odkrywanie powiązań między epokami i frakcjami. To encyklopedyczny punkt startowy dla nowych fanów i badaczy kanonu.
+              {content?.paragraphTwo ?? 'Ladowanie tresci z backendu...'}
             </p>
 
+            {error && !loading && (
+              <p className="text-red-500 mb-6">Backend offline: {error}</p>
+            )}
+
             <div className="grid grid-cols-3 gap-6 mb-8">
-              {achievements.map((achievement, index) => (
-                <div key={index} className="text-center">
+              {(content?.achievements ?? [
+                { number: '---', label: 'Ladowanie' },
+                { number: '---', label: 'Ladowanie' },
+                { number: '---', label: 'Ladowanie' }
+              ]).map((achievement, index) => (
+                <div key={index} className={`text-center ${loading ? 'animate-pulse' : ''}`}>
                   <div className="text-3xl md:text-4xl mb-1 font-serif text-slate-800">
                     {achievement.number}
                   </div>
@@ -61,7 +106,7 @@ export function About() {
             </div>
 
             <blockquote className="border-l-4 border-cyan-500 pl-6 italic text-slate-700">
-              "Niech Moc będzie z tobą" to nie tylko cytat, ale kulturowy symbol jednej z najbardziej wpływowych sag w historii kina.
+              "{content?.quote ?? 'Ladowanie cytatu z API...'}"
             </blockquote>
           </div>
         </div>

@@ -1,4 +1,58 @@
+import { useEffect, useState } from 'react';
+
+type HeroContent = {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  lead: string;
+  recordsLabel: string;
+  recordsValue: string;
+  sectionsLabel: string;
+  sectionsValue: string;
+  statusLabel: string;
+  statusValue: string;
+};
+
+const initialHeroContent: HeroContent = {
+  eyebrow: 'KANON // ARCHIWUM HOLONETU // SEKTOR CORE WORLDS',
+  title: 'Holopedia Star Wars',
+  subtitle: 'Galaktyczne archiwum kanonu',
+  lead: 'Otworz indeks planet, postaci, frakcji i wydarzen od Starej Republiki po ere Nowego Ladu. Jedno miejsce, w ktorym galaktyczna historia uklada sie w czytelna chronologie.',
+  recordsLabel: 'Rekordy',
+  recordsValue: '12 800+ wpisow',
+  sectionsLabel: 'Sekcje archiwum',
+  sectionsValue: 'Planety, postacie, bitwy',
+  statusLabel: 'Stan archiwum',
+  statusValue: 'Zsynchronizowane na 26.04.2026'
+};
+
 export function Hero() {
+  const [content, setContent] = useState<HeroContent | null>(initialHeroContent);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const apiBaseUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:3001';
+
+    fetch(`${apiBaseUrl}/api/hero`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Nie udalo sie pobrac sekcji hero.');
+        }
+
+        return response.json();
+      })
+      .then((data: HeroContent) => {
+        setContent(data);
+      })
+      .catch((fetchError: Error) => {
+        setError(fetchError.message);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
+
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -23,35 +77,40 @@ export function Hero() {
 
       <div className="sw-hero-content">
         <p className="sw-hero-eyebrow animate-fade-in">
-          KANON // ARCHIWUM HOLONETU // SEKTOR CORE WORLDS
+          {content?.eyebrow}
         </p>
 
         <h1 className="sw-hero-title animate-fade-in sw-hero-title--glow">
-          Holopedia Star Wars
+          {content?.title}
         </h1>
 
         <p className="sw-hero-subtitle animate-fade-in delay-200">
-          Galaktyczne archiwum kanonu
+          {content?.subtitle}
         </p>
 
         <p className="sw-hero-lead animate-fade-in delay-400">
-          Otwórz indeks planet, postaci, frakcji i wydarzeń od Starej Republiki po erę
-          Nowego Ładu. Jedno miejsce, w którym galaktyczna historia układa się w czytelną chronologię.
+          {content?.lead}
         </p>
+
+        {error && !loading && (
+          <p className="text-red-300 mt-4">
+            Backend offline: {error}
+          </p>
+        )}
 
         {/* Info cards */}
         <div className="sw-info-grid animate-fade-in delay-600">
           <div className="sw-info-card">
-            <p className="sw-info-label">Rekordy</p>
-            <p className="text-white">12 800+ wpisów</p>
+            <p className="sw-info-label">{content?.recordsLabel}</p>
+            <p className="text-white">{content?.recordsValue}</p>
           </div>
           <div className="sw-info-card">
-            <p className="sw-info-label">Sekcje archiwum</p>
-            <p className="text-white">Planety, postacie, bitwy</p>
+            <p className="sw-info-label">{content?.sectionsLabel}</p>
+            <p className="text-white">{content?.sectionsValue}</p>
           </div>
           <div className="sw-info-card">
-            <p className="sw-info-label">Stan archiwum</p>
-            <p className="text-white">Zsynchronizowane na 26.04.2026</p>
+            <p className="sw-info-label">{content?.statusLabel}</p>
+            <p className="text-white">{content?.statusValue}</p>
           </div>
         </div>
 

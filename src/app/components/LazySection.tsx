@@ -5,7 +5,14 @@ interface LazySectionProps {
   fallback?: React.ReactNode;
 }
 
-export function LazySection({ children, fallback = <div /> }: LazySectionProps) {
+const defaultFallback = (
+  <div
+    aria-hidden="true"
+    className="min-h-[70vh] w-full"
+  />
+);
+
+export function LazySection({ children, fallback = defaultFallback }: LazySectionProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 

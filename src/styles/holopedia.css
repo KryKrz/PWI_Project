@@ -209,14 +209,20 @@ a, button, input, textarea {
 
   .sw-section-dark {
     @apply py-20 md:py-32 bg-slate-950;
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 1100px;
   }
 
   .sw-section-mid {
     @apply py-20 md:py-32 bg-slate-900;
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 1100px;
   }
 
   .sw-section-light {
     @apply py-20 md:py-32 bg-slate-100;
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 1100px;
   }
 
   .sw-container {
